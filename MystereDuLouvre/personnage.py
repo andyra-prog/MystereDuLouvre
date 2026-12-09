@@ -13,3 +13,10 @@ visiteur.append("V04","Catwomen","collectionneuse")
 visiteur.append("V05","Rocambole","journaliste")
 visiteur.append("V06","Raffles","antiquaire")
 visiteur.append("V07","Vautrin","historien")
+
+def _lire_personnages(employes.json):
+    employe = []
+    for fichier in employes.json:
+        employe.append(tuple(fichier()))
+    return employe
+
