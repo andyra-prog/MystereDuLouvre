@@ -17,6 +17,6 @@ visiteur.append("V07","Vautrin","historien")
 def _lire_personnages(employes.json):
     employe = []
     for fichier in employes.json:
-        employe.append(tuple(fichier()))
+        employe.append(tuple(fichier.values()))
     return employe
 
