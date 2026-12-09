@@ -1,7 +1,9 @@
 def titre():
-  return("Mystère du Louvre")
+  print("Mystère du Louvre")
   
 def main():
-  detective = = {"nom": input("Saisir un nom"),"chapitre": 1,"score": 0,"suspects_identifies": [],"indices_trouves": []}
-  return titre()
+  nom_saisi = intput("Saisir un nom")
+  detective = {"nom": nom_saisi,"chapitre": 1,"score": 0,"suspects_identifies": [],"indices_trouves": []}
+  titre()
+  print("Bienvenue Détective", detective["nom"])
 
