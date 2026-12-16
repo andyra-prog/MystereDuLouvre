@@ -12,7 +12,7 @@ def _cibles(role,verite):
     implique = []
     innocente = []
     if role == "temoignage_contradictoire" or role =="contournement_alarme":
-        if complice == None:
+        if verite["complice"] == None:
             implique += verite["coupable_principal"]
         else:
             implique += verite["complice"]
@@ -34,6 +34,4 @@ def _cibles(role,verite):
         for i in verite["scores_de_base"]:
             implique += verite["scores_de_base"][i]
     return implique, innocente
-
-def cartes_trouvees(detective,verite):
 
