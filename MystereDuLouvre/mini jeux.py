@@ -1,8 +1,8 @@
 import json
 
 def def_charger_enigme(enigmes:json):
-    with open("enigmes.json", "r") as enigme_f:
-        enigmes = json.load(enigme_f)
+    with open("enigmes.json", "r") as enigme_final:
+        enigmes = json.load(enigme_final)
 
     for enigme in enigmes:
         if enigme["id"] == identifiant:
@@ -17,9 +17,6 @@ def def_normaliser(enigmes:json):
     enigmes = unicodedata.normalize("NFD", enigmes)
     enigmes = "".join(c for c in enigmes if unicodedata.category(c) != "Mn")
     return enigmes
-
-import json
-import unicodedata
 
 def def_enigme_logique(detective):
 
