@@ -21,7 +21,7 @@ def def_normaliser(enigmes:json):
 import json
 import unicodedata
 
-def def_enigme_logique(detective:json):
+def def_enigme_logique(detective):
 
     enigme = def_charger_enigme("E01")
 
