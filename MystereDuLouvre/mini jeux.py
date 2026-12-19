@@ -16,4 +16,4 @@ def def_normaliser(enigmes:json):
     enigmes = enigmes.strip().lower()
     enigmes = unicodedata.normalize("NFD", enigmes)
     enigmes = "".join(c for c in enigmes if unicodedata.category(c) != "Mn")
-    return texte
+    return enigmes
