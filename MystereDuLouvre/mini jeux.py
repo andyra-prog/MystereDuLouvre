@@ -1,4 +1,10 @@
 import json
+import unicodedata
+detective = {"nom": "Arsène Lupin","score": 0,"tentatives": 0}
+
+contexte = {"enigme_actuelle": "E01","enigmes_terminees": []}
+
+verite = {"type_affaire": "vol","incoherence": "Le coffre était fermé","coupable": "Le gardien"}
 
 def def_charger_enigme(enigmes:json):
     with open("enigmes.json", "r") as enigme_final:
@@ -10,13 +16,13 @@ def def_charger_enigme(enigmes:json):
 
     return {}
 
-import unicodedata
 
 def def_normaliser(enigmes:json):
     enigmes = enigmes.strip().lower()
     enigmes = unicodedata.normalize("NFD", enigmes)
     enigmes = "".join(c for c in enigmes if unicodedata.category(c) != "Mn")
     return enigmes
+
 
 def def_enigme_logique(detective):
 
@@ -44,6 +50,7 @@ def def_enigme_logique(detective):
 
     return False
 
+
 def def_mots_cles(detective):
 
     enigme = def_charger_enigme("E02")
@@ -69,6 +76,7 @@ def def_mots_cles(detective):
     print("La bonne réponse était :", enigme["reponse"])
 
     return False
+
 
 def def_incoherence(detective, verite):
 
