@@ -22,47 +22,60 @@ def normaliser(enigmes:json):
     return enigmes
 
 
-def enigme_logique(detective):
+def enigme_logique(joueur, etat_partie):
 
-    enigme = def_charger_enigme("E01")
+    enigme = charger_enigme("E01")
 
-    print(enigme["titre"])
+    if not enigme:
+        print("Erreur : énigme E01 introuvable.")
+        return False
+
+    print("\n" + enigme["titre"])
     print(enigme["question"])
 
     for _ in range(3):
 
-        reponse = input("Entrez le code : ")
+        reponse = input("\nEntrez le code : ")
 
         if normaliser(reponse) == normaliser(enigme["reponse"]):
 
-            detective["score"] += 10
+            joueur["score"] += 10
+            etat_partie["enigmes_terminees"].append("E01")
+
             print("Bonne réponse ! +10 points.")
             return True
 
-        else:
-            print("Mauvaise réponse.")
+        print("Mauvaise réponse.")
 
-    detective["score"] -= 10
+    joueur["score"] -= 10
+    etat_partie["enigmes_terminees"].append("E01")
+
     print("Vous avez échoué. -10 points.")
     print("La bonne réponse était :", enigme["reponse"])
 
     return False
 
 
-def mots_cles(detective):
+def mots_cles(joueur, etat_partie):
 
     enigme = charger_enigme("E02")
 
-    print(enigme["titre"])
+    if not enigme:
+        print("Erreur : énigme E02 introuvable.")
+        return False
+
+    print("\n" + enigme["titre"])
     print(enigme["question"])
 
     for _ in range(3):
 
-        reponse = input("Quel est le mot-clé ? ")
+        reponse = input("\nQuel est le mot-clé ? ")
 
         if normaliser(reponse) == normaliser(enigme["reponse"]):
 
-            detective["score"] += 10
+            joueur["score"] += 10
+            etat_partie["enigmes_terminees"].append("E02")
+
             print("Bonne réponse ! +10 points.")
             return True
 
@@ -73,28 +86,33 @@ def mots_cles(detective):
     print("Vous avez échoué.")
     print("La bonne réponse était :", enigme["reponse"])
 
+    etat_partie["enigmes_terminees"].append("E02")
+
     return False
 
 
-def incoherence(detective, verite):
+def incoherence(joueur, etat_partie, scenario_verite):
 
     enigme = charger_enigme("E03")
 
-    type_affaire = verite["type_affaire"]
+    if not enigme:
+        print("Erreur : énigme E03 introuvable.")
+        return False
 
     version_trouvee = None
 
     for version in enigme["versions"]:
 
-        if version["type_affaire"] == type_affaire:
+        if version["type_affaire"] == scenario_verite["type_affaire"]:
             version_trouvee = version
             break
 
     if version_trouvee is None:
+        print("Aucune version ne correspond à cette affaire.")
         return False
 
-    print(enigme["titre"])
-    print("Identifiez l'incohérence parmi ces éléments :")
+    print("\n" + enigme["titre"])
+    print("Identifiez l'incohérence parmi les éléments suivants :\n")
 
     elements = version_trouvee["elements"]
 
@@ -105,11 +123,12 @@ def incoherence(detective, verite):
 
     while tentatives < 3:
 
-        reponse = input("Votre réponse : ")
+        reponse = input("\nVotre réponse : ")
 
         choix_valide = False
 
         for element in elements:
+
             if normaliser(reponse) == normaliser(element):
                 choix_valide = True
                 break
@@ -120,18 +139,20 @@ def incoherence(detective, verite):
 
         tentatives += 1
 
-        if normaliser(reponse) == normaliser(verite["incoherence"]):
+        if normaliser(reponse) == normaliser(scenario_verite["incoherence"]):
 
-            detective["score"] += 10
+            joueur["score"] += 10
+            etat_partie["enigmes_terminees"].append("E03")
+
             print("Bonne réponse ! +10 points.")
             return True
 
-        else:
+        joueur["score"] -= 3
+        print("Mauvaise réponse. -3 points.")
 
-            detective["score"] -= 3
-            print("Mauvaise réponse. -3 points.")
+    print("\nVous avez échoué.")
+    print("La bonne réponse était :", scenario_verite["incoherence"])
 
-    print("Vous avez échoué.")
-    print("La bonne réponse était :", verite["incoherence"])
+    etat_partie["enigmes_terminees"].append("E03")
 
     return False
