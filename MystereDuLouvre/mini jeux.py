@@ -14,13 +14,11 @@ def charger_enigme(enigmes:json):
 
     return {}
 
-
 def normaliser(enigmes:json):
     enigmes = enigmes.strip().lower()
     enigmes = unicodedata.normalize("NFD", enigmes)
     enigmes = "".join(c for c in enigmes if unicodedata.category(c) != "Mn")
     return enigmes
-
 
 def enigme_logique(joueur, etat_partie):
 
@@ -55,7 +53,6 @@ def enigme_logique(joueur, etat_partie):
 
     return False
 
-
 def mots_cles(joueur, etat_partie):
 
     enigme = charger_enigme("E02")
@@ -89,7 +86,6 @@ def mots_cles(joueur, etat_partie):
     etat_partie["enigmes_terminees"].append("E02")
 
     return False
-
 
 def incoherence(joueur, etat_partie, scenario_verite):
 
