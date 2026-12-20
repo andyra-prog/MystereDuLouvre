@@ -1,12 +1,10 @@
 import json
 import unicodedata
-detective = {"nom": "Arsène Lupin","score": 0,"tentatives": 0}
+detective = {"nom": "Arsène Lupin", "score": 0}
+contexte = {"enigmes_terminees": []}
+verite = {"type_affaire": "vol", "incoherence": "Le coffre était fermé"}
 
-contexte = {"enigme_actuelle": "E01","enigmes_terminees": []}
-
-verite = {"type_affaire": "vol","incoherence": "Le coffre était fermé","coupable": "Le gardien"}
-
-def def_charger_enigme(enigmes:json):
+def charger_enigme(enigmes:json):
     with open("enigmes.json", "r") as enigme_final:
         enigmes = json.load(enigme_final)
 
@@ -17,25 +15,25 @@ def def_charger_enigme(enigmes:json):
     return {}
 
 
-def def_normaliser(enigmes:json):
+def normaliser(enigmes:json):
     enigmes = enigmes.strip().lower()
     enigmes = unicodedata.normalize("NFD", enigmes)
     enigmes = "".join(c for c in enigmes if unicodedata.category(c) != "Mn")
     return enigmes
 
 
-def def_enigme_logique(detective):
+def enigme_logique(detective):
 
     enigme = def_charger_enigme("E01")
 
     print(enigme["titre"])
     print(enigme["question"])
 
-    for tentative in range(3):
+    for _ in range(3):
 
         reponse = input("Entrez le code : ")
 
-        if def_normaliser(reponse) == def_normaliser(enigme["reponse"]):
+        if normaliser(reponse) == normaliser(enigme["reponse"]):
 
             detective["score"] += 10
             print("Bonne réponse ! +10 points.")
@@ -51,18 +49,18 @@ def def_enigme_logique(detective):
     return False
 
 
-def def_mots_cles(detective):
+def mots_cles(detective):
 
-    enigme = def_charger_enigme("E02")
+    enigme = charger_enigme("E02")
 
     print(enigme["titre"])
     print(enigme["question"])
 
-    for tentative in range(3):
+    for _ in range(3):
 
         reponse = input("Quel est le mot-clé ? ")
 
-        if def_normaliser(reponse) == def_normaliser(enigme["reponse"]):
+        if normaliser(reponse) == normaliser(enigme["reponse"]):
 
             detective["score"] += 10
             print("Bonne réponse ! +10 points.")
@@ -78,13 +76,12 @@ def def_mots_cles(detective):
     return False
 
 
-def def_incoherence(detective, verite):
+def incoherence(detective, verite):
 
-    enigme = def_charger_enigme("E03")
+    enigme = charger_enigme("E03")
 
     type_affaire = verite["type_affaire"]
 
-    # Recherche de la version correspondant à l'affaire
     version_trouvee = None
 
     for version in enigme["versions"]:
@@ -110,11 +107,10 @@ def def_incoherence(detective, verite):
 
         reponse = input("Votre réponse : ")
 
-        # Vérification que la réponse correspond à un choix
         choix_valide = False
 
         for element in elements:
-            if def_normaliser(reponse) == def_normaliser(element):
+            if normaliser(reponse) == normaliser(element):
                 choix_valide = True
                 break
 
@@ -124,7 +120,7 @@ def def_incoherence(detective, verite):
 
         tentatives += 1
 
-        if def_normaliser(reponse) == def_normaliser(verite["incoherence"]):
+        if normaliser(reponse) == normaliser(verite["incoherence"]):
 
             detective["score"] += 10
             print("Bonne réponse ! +10 points.")
