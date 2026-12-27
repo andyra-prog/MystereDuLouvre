@@ -242,3 +242,4 @@ def horaires(joueur, etat_partie, scenario_verite):
     def_sauvegarder(joueur, etat_partie, scenario_verite)
 
     return False
+
