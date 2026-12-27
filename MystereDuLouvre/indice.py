@@ -34,4 +34,3 @@ def _cibles(role,verite):
         for i in verite["scores_de_base"]:
             implique += verite["scores_de_base"][i]
     return implique, innocente
-

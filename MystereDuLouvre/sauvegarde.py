@@ -64,3 +64,4 @@ def def_effacer():
 
     with open("data/sauvegarde.json", "w", encoding="utf-8") as fichier:
         json.dump(sauvegarde, fichier, indent=4, ensure_ascii=False)
+

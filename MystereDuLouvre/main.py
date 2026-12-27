@@ -21,3 +21,4 @@ def main():
     titre()
 
     print("Bienvenue Détective", detective["nom"])
+

@@ -41,3 +41,4 @@ def trier(scores):
                 liste[j] = temporaire
 
     return liste
+
