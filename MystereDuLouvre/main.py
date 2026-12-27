@@ -15,8 +15,7 @@ def main():
         "chapitre": 1,
         "score": 0,
         "suspects_identifies": [],
-        "indices_trouves": []
-    }
+        "indices_trouves": []}
 
     titre()
 

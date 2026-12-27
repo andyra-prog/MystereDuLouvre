@@ -41,12 +41,8 @@ def def_charger():
 
 def def_sauvegarder(detective, contexte, verite):
 
-    sauvegarde = {
-        "detective": detective,
-        "contexte": contexte,
-        "verite": verite,
-        "sauvegarde_le": datetime.now().strftime("%d/%m/%Y %H:%M:%S")
-    }
+    sauvegarde = {"detective": detective,"contexte": contexte,
+    "verite": verite,"sauvegarde_le": datetime.now().strftime("%d/%m/%Y %H:%M:%S")}
 
     os.makedirs("data", exist_ok=True)
 

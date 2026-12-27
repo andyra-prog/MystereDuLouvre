@@ -1,3 +1,4 @@
+
 def lire_employes(employes:json):
     with open(employes, "r") as employe:
         personnages = json.load(employe)
