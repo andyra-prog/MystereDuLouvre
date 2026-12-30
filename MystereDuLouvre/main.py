@@ -1,23 +1,19 @@
+from jeu import debuter_enquete
 
 def titre():
-    print("Le mystère du Louvre")
-contexte = {"interroges": []}
-verite = {"coupable_principal": None,"complice": None,"type_affaire": None, "innocente": None,"vol_au_depart": 0,"scores_de_base": {} }
+    print("=== LE MYSTÈRE DU LOUVRE ===")
 
 def main():
-    nom_saisi = input("Saisir le nom du detective : ")
+    nom = input("Nom du détective : ").strip()
+    while nom == "":
+        nom = input("Le nom ne peut pas être vide : ").strip()
 
-    while nom_saisi == "":
-        nom_saisi = input("Le nom ne peut pas etre vide. Reessayez : ")
-
-    detective = {
-        "nom": nom_saisi,
-        "chapitre": 1,
-        "score": 0,
-        "suspects_identifies": [],
-        "indices_trouves": []}
+    detective = {"nom": nom,"chapitre": 1,"score": 0,"suspects_identifies": [],"indices_trouves": []}
 
     titre()
-
     print("Bienvenue Détective", detective["nom"])
+    debuter_enquete(detective)
 
+
+if __name__ == "__main__":
+    main()
