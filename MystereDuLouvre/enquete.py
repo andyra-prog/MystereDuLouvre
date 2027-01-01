@@ -11,6 +11,7 @@ def charger_json(nom_fichier):
 
     with open(chemin, "r", encoding="utf-8") as fichier:
         return json.load(fichier)
+    return None
 
 
 def def_trouver_personne(code):
@@ -20,13 +21,13 @@ def def_trouver_personne(code):
 
     for personne in visiteurs:
         if personne["code"] == code:
-            return ("visiteur", personne["nom"], personne["role"])
+            return "visiteur", personne["nom"], personne["role"]
 
     for personne in employes:
         if personne["code"] == code:
-            return ("employe", personne["nom"], personne["role"])
+            return "employe", personne["nom"], personne["role"]
 
-    return (None, None, None)
+    return None, None, None
 
 
 def def_interroger(detective, code, verite, contexte):
