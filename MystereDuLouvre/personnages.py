@@ -1,23 +1,20 @@
 import json
 
-def lire_employes(employes:json):
-    with open(employes, "r") as employe:
-        personnages = json.load(employe)
-    resultat = ()
-    for personnage in personnages:
-        code = personnage["code"]
-        nom = personnage["nom"]
-        role = personnage["role"]
-        resultat += ((code, nom, role),)
-    return resultat
+def _lire_personnages(nom_fichier):
+    with open(nom_fichier, "r", encoding="utf-8") as fichier:
+        personnages = json.load(fichier)
 
-def lire_visiteurs(visiteurs:json):
-    with open(visiteurs.json, "r") as visiteur:
-        personnages = json.load(visiteur)
-    resultat_v = ()
+    resultat = []
+
     for personnage in personnages:
-        code = personnage["code"]
-        nom = personnage["nom"]
-        role = personnage["role"]
-        resultat_v += ((code, nom, role),)
-    return resultat
+        resultat.append((
+            personnage["code"],
+            personnage["nom"],
+            personnage["role"]
+        ))
+
+    return tuple(resultat)
+
+
+VISITEURS = _lire_personnages(visiteurs.json)
+EMPLOYES = _lire_personnages(employes.json)
